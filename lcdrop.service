@@ -1,12 +1,12 @@
 [Unit]
-Description=ClipSync - Cross-device Linux/Android Continuity Daemon
+Description=LCDrop - Cross-device Linux/Android Continuity Daemon
 Documentation=https://github.com/1171Abhishek/Sync-Project
 PartOf=graphical-session.target
 After=graphical-session.target network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/clip-sync
+ExecStart=/usr/bin/lcdrop
 Restart=on-failure
 RestartSec=3
 

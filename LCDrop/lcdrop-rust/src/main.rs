@@ -373,12 +373,12 @@ async fn main() {
         }
 
         if arg == "version" || arg == "-v" || arg == "--version" {
-            println!("LCDrop v0.0.10 (Rust native build)");
+            println!("LCDrop v0.0.11 (Rust native build)");
             return;
         }
 
         if arg == "-h" || arg == "--help" || arg == "help" {
-            println!("LCDrop v0.0.10 (Rust Edition) - Seamless Linux <-> Android Continuity");
+            println!("LCDrop v0.0.11 (Rust Edition) - Seamless Linux <-> Android Continuity");
             println!("Usage:");
             println!("  lcdrop                 Start background daemon");
             println!("  lcdrop version         Print LCDrop version");

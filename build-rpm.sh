@@ -4,22 +4,22 @@ set -e
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
 
-echo "🔨 [1/3] Compiling clip-sync binary..."
-cargo build --release --manifest-path "$PROJECT_DIR/clip-sync-rust/Cargo.toml"
-cp "$PROJECT_DIR/clip-sync-rust/target/release/clip-sync" "$PROJECT_DIR/clip-sync"
-echo "✓ Compiled clip-sync binary successfully."
+echo "🔨 [1/3] Compiling lcdrop binary..."
+cargo build --release --manifest-path "$PROJECT_DIR/LCDrop/lcdrop-rust/Cargo.toml"
+cp "$PROJECT_DIR/LCDrop/lcdrop-rust/target/release/lcdrop" "$PROJECT_DIR/lcdrop"
+echo "✓ Compiled lcdrop binary successfully."
 
-# Ensure clip-sync.service exists
-if [ ! -f "clip-sync.service" ]; then
-    cat <<'EOF' > clip-sync.service
+# Ensure lcdrop.service exists
+if [ ! -f "lcdrop.service" ]; then
+    cat <<'EOF' > lcdrop.service
 [Unit]
-Description=ClipSync - Cross-device Linux/Android Continuity Daemon
+Description=LCDrop - Cross-device Linux/Android Continuity Daemon
 Documentation=https://github.com/1171Abhishek/Sync-Project
 After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/clip-sync
+ExecStart=/usr/bin/lcdrop
 Restart=on-failure
 RestartSec=3
 
@@ -38,14 +38,14 @@ if command -v rpmbuild &>/dev/null; then
     mkdir -p "$RPM_TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS,tmp}
 
     # Copy files to SOURCES & SPECS
-    cp clip-sync "$RPM_TOPDIR/SOURCES/"
-    cp clip-sync.service "$RPM_TOPDIR/SOURCES/"
-    cp packaging/clip-sync.spec "$RPM_TOPDIR/SPECS/"
+    cp lcdrop "$RPM_TOPDIR/SOURCES/"
+    cp lcdrop.service "$RPM_TOPDIR/SOURCES/"
+    cp packaging/lcdrop.spec "$RPM_TOPDIR/SPECS/"
 
     rpmbuild -bb \
         --define "_topdir $RPM_TOPDIR" \
         --define "_tmppath $RPM_TOPDIR/tmp" \
-        "$RPM_TOPDIR/SPECS/clip-sync.spec"
+        "$RPM_TOPDIR/SPECS/lcdrop.spec"
 
     # Move RPM to dist/
     find "$RPM_TOPDIR/RPMS" -name "*.rpm" -exec cp {} "$PROJECT_DIR/dist/" \;

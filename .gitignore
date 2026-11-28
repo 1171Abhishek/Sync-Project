@@ -1,8 +1,8 @@
 # Compiled Binaries & Test Artifacts
-/clip-sync
-/clip-sync-android
-!clip-sync.service
-!clip-sync-logo.svg
+/lcdrop
+/lcdrop-android
+!lcdrop.service
+!lcdrop-logo.svg
 *.exe
 *.exe~
 *.dll
@@ -22,10 +22,10 @@ trace.out
 .gradle/
 build/
 app/build/
-android/.gradle/
-android/build/
-android/app/build/
-android/captures/
+LCDrop/android/.gradle/
+LCDrop/android/build/
+LCDrop/android/app/build/
+LCDrop/android/captures/
 captures/
 
 # Android Packaging & Outputs
@@ -46,7 +46,7 @@ dist/arch_build/
 
 # Android Secrets & Local Configurations
 local.properties
-android/local.properties
+LCDrop/android/local.properties
 *.keystore
 *.jks
 *.key
@@ -58,9 +58,9 @@ google-services.json
 
 # IDE, Editor & OS Files
 .idea/
-android/.idea/
+LCDrop/android/.idea/
 *.iml
-android/*.iml
+LCDrop/android/*.iml
 *.ipr
 *.iws
 .vscode/

@@ -25,7 +25,7 @@ jobs:
 
       - name: Decode Keystore
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -di > android/app/release.jks
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -di > LCDrop/android/app/release.jks
 
       - name: Build and Sign Release APK
         env:
@@ -33,11 +33,11 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          cd android
+          cd LCDrop/android
           gradle assembleRelease
 
       - name: Upload Signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: ClipSync-Release-Signed
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: LCDrop-Release-Signed
+          path: LCDrop/android/app/build/outputs/apk/release/app-release.apk
