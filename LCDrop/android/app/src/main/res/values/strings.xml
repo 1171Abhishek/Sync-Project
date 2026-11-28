@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LCDrop</string>
+    <string name="accessibility_desc">Seamless background clipboard sync between Linux and Android devices.</string>
+    <string name="send_to_pc">Send via LCDrop</string>
+</resources>
